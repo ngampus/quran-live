@@ -1,0 +1,403 @@
+{
+  "chapter": 1,
+  "reciter": 7,
+  "audio_url": "https://download.quranicaudio.com/qdc/mishari_al_afasy/murattal/1.mp3",
+  "verses": [
+    {
+      "key": "1:1",
+      "start_ms": 0,
+      "end_ms": 6090,
+      "words": [
+        {
+          "ar": "بِسْمِ",
+          "tl": "bis'mi",
+          "id": "dengan nama",
+          "en": "In (the) name"
+        },
+        {
+          "ar": "ٱللَّهِ",
+          "tl": "l-lahi",
+          "id": "Allah",
+          "en": "(of) Allah"
+        },
+        {
+          "ar": "ٱلرَّحْمَـٰنِ",
+          "tl": "l-raḥmāni",
+          "id": "Maha Pengasih",
+          "en": "the Most Gracious"
+        },
+        {
+          "ar": "ٱلرَّحِيمِ",
+          "tl": "l-raḥīmi",
+          "id": "Maha Penyayang",
+          "en": "the Most Merciful"
+        }
+      ],
+      "segments": [
+        [
+          1,
+          0,
+          580
+        ],
+        [
+          2,
+          580,
+          1409
+        ],
+        [
+          3,
+          1409,
+          2502
+        ],
+        [
+          4,
+          2502,
+          5840
+        ]
+      ],
+      "tr_id": "Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.",
+      "tr_en": "In the name of Allāh, the Entirely Merciful, the Especially Merciful."
+    },
+    {
+      "key": "1:2",
+      "start_ms": 6090,
+      "end_ms": 11680,
+      "words": [
+        {
+          "ar": "ٱلْحَمْدُ",
+          "tl": "al-ḥamdu",
+          "id": "pujian",
+          "en": "All praises and thanks"
+        },
+        {
+          "ar": "لِلَّهِ",
+          "tl": "lillahi",
+          "id": "bagi Allah",
+          "en": "(be) to Allah"
+        },
+        {
+          "ar": "رَبِّ",
+          "tl": "rabbi",
+          "id": "Tuhan",
+          "en": "the Lord"
+        },
+        {
+          "ar": "ٱلْعَـٰلَمِينَ",
+          "tl": "l-ʿālamīna",
+          "id": "alam semesta",
+          "en": "of the universe"
+        }
+      ],
+      "segments": [
+        [
+          1,
+          6025,
+          7025
+        ],
+        [
+          2,
+          7025,
+          7885
+        ],
+        [
+          3,
+          7885,
+          8515
+        ],
+        [
+          4,
+          8515,
+          11550
+        ]
+      ],
+      "tr_id": "Segala puji bagi Allah, Tuhan seluruh alam,",
+      "tr_en": "[All] praise is [due] to Allāh, Lord of the worlds -"
+    },
+    {
+      "key": "1:3",
+      "start_ms": 11680,
+      "end_ms": 16300,
+      "words": [
+        {
+          "ar": "ٱلرَّحْمَـٰنِ",
+          "tl": "al-raḥmāni",
+          "id": "Maha Pengasih",
+          "en": "The Most Gracious"
+        },
+        {
+          "ar": "ٱلرَّحِيمِ",
+          "tl": "l-raḥīmi",
+          "id": "Maha Penyayang",
+          "en": "the Most Merciful"
+        }
+      ],
+      "segments": [
+        [
+          1,
+          11615,
+          12855
+        ],
+        [
+          2,
+          12855,
+          16180
+        ]
+      ],
+      "tr_id": "Yang Maha Pengasih, Maha Penyayang,",
+      "tr_en": "The Entirely Merciful, the Especially Merciful,"
+    },
+    {
+      "key": "1:4",
+      "start_ms": 16300,
+      "end_ms": 20950,
+      "words": [
+        {
+          "ar": "مَـٰلِكِ",
+          "tl": "māliki",
+          "id": "Penguasa",
+          "en": "(The) Master"
+        },
+        {
+          "ar": "يَوْمِ",
+          "tl": "yawmi",
+          "id": "hari",
+          "en": "(of the) Day"
+        },
+        {
+          "ar": "ٱلدِّينِ",
+          "tl": "l-dīni",
+          "id": "pembalasan",
+          "en": "(of the) Judgment"
+        }
+      ],
+      "segments": [
+        [
+          1,
+          16245,
+          17065
+        ],
+        [
+          2,
+          17065,
+          17665
+        ],
+        [
+          3,
+          17665,
+          20830
+        ]
+      ],
+      "tr_id": "Pemilik hari pembalasan.",
+      "tr_en": "Sovereign of the Day of Recompense."
+    },
+    {
+      "key": "1:5",
+      "start_ms": 20950,
+      "end_ms": 27660,
+      "words": [
+        {
+          "ar": "إِيَّاكَ",
+          "tl": "iyyāka",
+          "id": "hanya kepadaMu",
+          "en": "You Alone"
+        },
+        {
+          "ar": "نَعْبُدُ",
+          "tl": "naʿbudu",
+          "id": "kami menyembah",
+          "en": "we worship"
+        },
+        {
+          "ar": "وَإِيَّاكَ",
+          "tl": "wa-iyyāka",
+          "id": "dan hanya kepadaMu",
+          "en": "and You Alone"
+        },
+        {
+          "ar": "نَسْتَعِينُ",
+          "tl": "nastaʿīnu",
+          "id": "kami mohon pertolongan",
+          "en": "we ask for help"
+        }
+      ],
+      "segments": [
+        [
+          1,
+          20885,
+          21875
+        ],
+        [
+          2,
+          21875,
+          22645
+        ],
+        [
+          3,
+          22645,
+          23765
+        ],
+        [
+          4,
+          23765,
+          27520
+        ]
+      ],
+      "tr_id": "Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.",
+      "tr_en": "It is You we worship and You we ask for help."
+    },
+    {
+      "key": "1:6",
+      "start_ms": 27660,
+      "end_ms": 33250,
+      "words": [
+        {
+          "ar": "ٱهْدِنَا",
+          "tl": "ih'dinā",
+          "id": "tunjukkan kami",
+          "en": "Guide us"
+        },
+        {
+          "ar": "ٱلصِّرَٰطَ",
+          "tl": "l-ṣirāṭa",
+          "id": "jalan",
+          "en": "(to) the path"
+        },
+        {
+          "ar": "ٱلْمُسْتَقِيمَ",
+          "tl": "l-mus'taqīma",
+          "id": "lurus",
+          "en": "the straight"
+        }
+      ],
+      "segments": [
+        [
+          1,
+          27585,
+          28325
+        ],
+        [
+          2,
+          28325,
+          29225
+        ],
+        [
+          3,
+          29225,
+          33110
+        ]
+      ],
+      "tr_id": "Tunjukilah kami jalan yang lurus,",
+      "tr_en": "Guide us to the straight path -"
+    },
+    {
+      "key": "1:7",
+      "start_ms": 33250,
+      "end_ms": 46490,
+      "words": [
+        {
+          "ar": "صِرَٰطَ",
+          "tl": "ṣirāṭa",
+          "id": "jalan",
+          "en": "(The) path"
+        },
+        {
+          "ar": "ٱلَّذِينَ",
+          "tl": "alladhīna",
+          "id": "orang-orang yang",
+          "en": "(of) those"
+        },
+        {
+          "ar": "أَنْعَمْتَ",
+          "tl": "anʿamta",
+          "id": "diberi nikmat",
+          "en": "You have bestowed (Your) Favors"
+        },
+        {
+          "ar": "عَلَيْهِمْ",
+          "tl": "ʿalayhim",
+          "id": "kepadanya",
+          "en": "on them"
+        },
+        {
+          "ar": "غَيْرِ",
+          "tl": "ghayri",
+          "id": "bukan",
+          "en": "not (of)"
+        },
+        {
+          "ar": "ٱلْمَغْضُوبِ",
+          "tl": "l-maghḍūbi",
+          "id": "orang yang dimurkai",
+          "en": "those who earned (Your) wrath"
+        },
+        {
+          "ar": "عَلَيْهِمْ",
+          "tl": "ʿalayhim",
+          "id": "kepadanya",
+          "en": "on themselves"
+        },
+        {
+          "ar": "وَلَا",
+          "tl": "walā",
+          "id": "dan tidak",
+          "en": "and not"
+        },
+        {
+          "ar": "ٱلضَّآلِّينَ",
+          "tl": "l-ḍālīna",
+          "id": "orang-orang yang sesat",
+          "en": "(of) those who go astray"
+        }
+      ],
+      "segments": [
+        [
+          1,
+          33185,
+          33935
+        ],
+        [
+          2,
+          33935,
+          34855
+        ],
+        [
+          3,
+          34855,
+          35875
+        ],
+        [
+          4,
+          35875,
+          36805
+        ],
+        [
+          5,
+          36805,
+          37395
+        ],
+        [
+          6,
+          37395,
+          38565
+        ],
+        [
+          7,
+          38565,
+          39565
+        ],
+        [
+          8,
+          39565,
+          39855
+        ],
+        [
+          9,
+          39855,
+          46360
+        ]
+      ],
+      "tr_id": "(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.",
+      "tr_en": "The path of those upon whom You have bestowed favor, not of those who have earned [Your] anger or of those who are astray."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+target/
+app/test-run/
+*.mp4
+*.mp3
+*.ass
+state.json
+supervisor.log
+STOP
+config.json
+.env
+.DS_Store
+__pycache__/

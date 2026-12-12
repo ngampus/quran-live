@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quran Live 24/7</title>
+<style>
+  :root { --bg:#06231f; --panel:#0b2e28; --gold:#ffd700; --text:#f2f2f2; --muted:#9db8b2; --danger:#e5534b; --ok:#3fb950; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, sans-serif; background: radial-gradient(1200px 700px at 50% -10%, #14532d, var(--bg)); color: var(--text); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 24px 20px 40px; }
+  h1 { font-size: 26px; margin: 4px 0 2px; }
+  h1 .gold { color: var(--gold); }
+  .sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+  .card { background: rgba(11,46,40,.85); border: 1px solid rgba(255,215,0,.35); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .preview { text-align:center; padding: 26px 16px 18px; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.55)); }
+  .preview .surah { color: var(--muted); font-size: 13px; letter-spacing: .08em; }
+  .preview .arabic { font-size: 40px; margin: 14px 0 6px; direction: rtl; }
+  .preview .arabic .active, .preview .tl .active { color: var(--gold); }
+  .preview .tl { font-style: italic; color: #e8e8e8; }
+  .preview .meaning { color: var(--gold); font-weight: 600; margin-top: 6px; }
+  .preview .tr { margin-top: 10px; font-size: 15px; }
+  .preview .tr.en { color: #cfcfcf; font-style: italic; font-size: 14px; }
+  label { display:block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+  input, select { width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid #1f4d44; background: #07211c; color: var(--text); font-size: 14px; }
+  .row { display: flex; gap: 10px; } .row > * { flex: 1; }
+  .file { display:flex; gap:8px; } .file input { flex:1; } .file button { flex:0 0 auto; }
+  button { padding: 11px 18px; border-radius: 10px; border: 1px solid #1f4d44; background: #0e3a32; color: var(--text); font-size: 14px; cursor: pointer; }
+  button:hover { background: #12463c; }
+  button.primary { background: var(--gold); color: #231f00; border-color: var(--gold); font-weight: 700; }
+  button.danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+  button:disabled { opacity: .45; cursor: default; }
+  .actions { display:flex; gap:10px; margin-top: 18px; }
+  .status { display:flex; gap: 22px; flex-wrap: wrap; align-items: center; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #666; display:inline-block; margin-right: 8px; }
+  .dot.live { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+  .dot.restarting, .dot.starting { background: var(--gold); }
+  .dot.failed { background: var(--danger); }
+  .stat b { display:block; font-size: 17px; } .stat span { color: var(--muted); font-size: 12px; }
+  #msg { min-height: 20px; color: var(--gold); font-size: 14px; margin-top: 10px; }
+  .hint { color: var(--muted); font-size: 12px; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Quran <span class="gold">Live</span> 24/7</h1>
+  <p class="sub">Word-by-word Arab · transliterasi Latin · Indonesia · English — dari RDP, ringan, auto-restart.</p>
+
+  <div class="card preview">
+    <div class="surah">SURAH 1 · AYAH 1 · MISHARY ALAFASY</div>
+    <div class="arabic">بِسْمِ ٱللَّهِ <span class="active">ٱلرَّحْمَٰنِ</span> ٱلرَّحِيمِ</div>
+    <div class="tl">bis'mi l-lahi <span class="active">l-raḥmāni</span> l-raḥīmi</div>
+    <div class="meaning">Maha Pengasih · the Most Gracious</div>
+    <div class="tr">Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.</div>
+    <div class="tr en">In the name of Allāh, the Entirely Merciful, the Especially Merciful.</div>
+  </div>
+
+  <div class="card">
+    <div class="status">
+      <div class="stat"><b><span class="dot" id="dot"></span><span id="st-status">stopped</span></b><span>status</span></div>
+      <div class="stat"><b id="st-pos">0:00</b><span>posisi bacaan</span></div>
+      <div class="stat"><b id="st-speed">–</b><span>speed encode</span></div>
+      <div class="stat"><b id="st-bitrate">–</b><span>bitrate</span></div>
+      <div class="stat"><b id="st-restarts">0</b><span>restart</span></div>
+    </div>
+    <div id="msg"></div>
+  </div>
+
+  <div class="card">
+    <label>Footage loop (video ambient seamless)</label>
+    <div class="file"><input id="footage" placeholder="C:\QuranLive\footage-loop.mp4"><button onclick="pick('footage')">Pilih…</button></div>
+    <label>Audio murottal (file surah / playlist)</label>
+    <div class="file"><input id="audio" placeholder="C:\QuranLive\audio\001.mp3"><button onclick="pick('audio')">Pilih…</button></div>
+    <label>Data kata per kata (JSON hasil fetch)</label>
+    <div class="file"><input id="data" placeholder="C:\QuranLive\data\chapter-1.json"><button onclick="pick('data')">Pilih…</button></div>
+
+    <div class="row">
+      <div>
+        <label>Profil encode</label>
+        <select id="profile">
+          <option value="1280,720,veryfast,4500">A · 720p30 veryfast · 4,5 Mbps (hemat)</option>
+          <option value="1920,1080,superfast,8000" selected>B · 1080p30 superfast · 8 Mbps (target)</option>
+          <option value="1920,1080,veryfast,8000">C · 1080p30 veryfast · 8 Mbps (kualitas)</option>
+        </select>
+      </div>
+      <div>
+        <label>Mode</label>
+        <select id="mode">
+          <option value="rtmp" selected>Live YouTube (RTMPS)</option>
+          <option value="file">Render file (uji coba)</option>
+        </select>
+      </div>
+    </div>
+
+    <label>URL RTMP + stream key YouTube</label>
+    <input id="key" type="password" placeholder="rtmps://a.rtmps.youtube.com/live2/xxxx-xxxx-xxxx">
+    <div class="hint" id="key-hint">Disimpan di Windows Credential Manager, tidak pernah ditulis ke file config/log.</div>
+
+    <div class="actions">
+      <button class="primary" id="btn-start" onclick="start()">▶ Mulai Live</button>
+      <button class="danger" id="btn-stop" onclick="stop()">■ Stop</button>
+      <button onclick="save()">Simpan konfigurasi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const invoke = window.__TAURI__?.core?.invoke;
+const $ = id => document.getElementById(id);
+let cfg = null;
+
+function msg(t) { $("msg").textContent = t || ""; }
+function fmtPos(s) { s = Math.floor(s||0); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), d = s%60;
+  return (h? h+":" : "") + String(m).padStart(h?2:1,"0") + ":" + String(d).padStart(2,"0"); }
+
+async function pick(id) {
+  try {
+    const f = await window.__TAURI__.dialog.open({ multiple: false });
+    if (f) $(id).value = typeof f === "string" ? f : f.path;
+  } catch (e) { msg("File picker tidak tersedia, tempel path manual."); }
+}
+
+function collect() {
+  const [w,h,preset,kbps] = $("profile").value.split(",");
+  return { ...cfg,
+    footage: $("footage").value.trim(),
+    audio: $("audio").value.trim(),
+    data_path: $("data").value.trim() || null,
+    mode: $("mode").value,
+    width: +w, height: +h, preset, bitrate_kbps: +kbps };
+}
+
+async function save() {
+  if (!invoke) return msg("Mode demo — buka dari aplikasi Tauri.");
+  cfg = collect();
+  await invoke("save_config", { cfg });
+  msg("Konfigurasi tersimpan.");
+}
+
+async function start() {
+  if (!invoke) return msg("Mode demo — buka dari aplikasi Tauri.");
+  cfg = collect();
+  if (!cfg.footage || !cfg.audio) return msg("Footage dan audio wajib diisi.");
+  try {
+    await invoke("start_stream", { cfg, streamKey: $("key").value || null });
+    $("key").value = "";
+    msg("Supervisor jalan. Stream mulai dalam beberapa detik…");
+  } catch (e) { msg(String(e)); }
+}
+
+async function stop() {
+  if (!invoke) return;
+  await invoke("stop_stream");
+  msg("Stop dikirim ke supervisor.");
+}
+
+async function refresh() {
+  if (!invoke) return;
+  try {
+    const s = await invoke("get_status");
+    $("st-status").textContent = s.status;
+    $("dot").className = "dot " + s.status;
+    $("st-pos").textContent = fmtPos(s.position_secs);
+    $("st-speed").textContent = s.last_speed ? s.last_speed.toFixed(2) + "x" : "–";
+    $("st-bitrate").textContent = s.last_bitrate || "–";
+    $("st-restarts").textContent = s.restarts;
+    const running = ["live","starting","restarting"].includes(s.status);
+    $("btn-start").disabled = running;
+    $("btn-stop").disabled = !running;
+  } catch (e) { /* status belum ada */ }
+}
+
+(async () => {
+  if (!invoke) { msg("Mode demo (preview UI). Jalankan lewat aplikasi Tauri di RDP."); return; }
+  cfg = await invoke("load_config");
+  $("footage").value = cfg.footage || "";
+  $("audio").value = cfg.audio || "";
+  $("data").value = cfg.data_path || "";
+  $("mode").value = cfg.mode || "rtmp";
+  const prof = `${cfg.width},${cfg.height},${cfg.preset},${cfg.bitrate_kbps}`;
+  if ([...$("profile").options].some(o => o.value === prof)) $("profile").value = prof;
+  if (await invoke("has_stream_key")) $("key-hint").textContent = "Stream key sudah tersimpan di Credential Manager — kosongkan untuk memakai yang tersimpan.";
+  refresh();
+  setInterval(refresh, 2000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[package]
+name = "quran-live"
+version = "0.2.0"
+edition = "2021"
+description = "24/7 Quran live streamer core: data cache, word-by-word ASS generation, FFmpeg orchestration"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", features = ["json", "native-certs"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
