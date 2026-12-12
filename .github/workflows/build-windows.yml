@@ -22,7 +22,17 @@ jobs:
         run: cargo test --release
       - name: Build desktop app
         working-directory: src-tauri
-        run: cargo build --release
+        shell: bash
+        run: |
+          set +e
+          cargo build --release 2>&1 | tee build.log
+          code=${PIPESTATUS[0]}
+          if [ "$code" -ne 0 ]; then
+            grep -A 6 '^error' build.log | head -80 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+          fi
+          exit $code
       - name: Upload exe
         uses: actions/upload-artifact@v4
         with:
