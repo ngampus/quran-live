@@ -10,3 +10,6 @@ config.json
 .env
 .DS_Store
 __pycache__/
+
+footage-src/
+footage/

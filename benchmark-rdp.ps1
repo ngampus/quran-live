@@ -40,7 +40,7 @@ function Test-Profile($name, $w, $h, $preset, $kbps) {
     $specH = [int](52 * $s); $specY = [int](652 * $s)
     $fc = "[0:v]vignette=PI/4,drawbox=x=${panelX}:y=${panelY}:w=${panelW}:h=${panelH}:color=black@0.45:t=fill[bg];" +
           "[1:a]asplit=2[aout][avis];" +
-          "[avis]showspectrum=s=${panelW}x${specH}:mode=combined:color=intensity:scale=cbrt:saturation=0.7,format=rgba,colorkey=0x000000:0.25:0.15[spec];" +
+          "[avis]showspectrum=s=$([int]($panelW/2))x$([int]($specH/2)):mode=combined:color=intensity:scale=cbrt:saturation=0.7,scale=${panelW}:${specH}:flags=bilinear,format=rgba,colorkey=0x000000:0.25:0.15[spec];" +
           "[bg][spec]overlay=${panelX}:${specY},ass='${assEsc}'[vout]"
     Write-Host "`n=== $name : ${w}x${h}30 preset=$preset ${kbps}kbps (60 detik) ===" -ForegroundColor Cyan
     $out = & ffmpeg -hide_banner -f lavfi -i "gradients=s=${w}x${h}:c0=0x06231f:c1=0x0b3d33:c2=0x14532d:c3=0x022c22:speed=0.015:d=60:r=30" `
@@ -62,4 +62,6 @@ Write-Host "CPU: $((Get-CimInstance Win32_Processor).Name) / logical processors:
 Test-Profile "A hemat"    1280 720  "veryfast"  4500
 Test-Profile "B target"   1920 1080 "superfast" 8000
 Test-Profile "C kualitas" 1920 1080 "veryfast"  8000
-Write-Host "`nPilih profil tertinggi yang LOLOS. Kirim hasil 3 baris speed= ke Muse."
+Test-Profile "D 1080 ringan" 1920 1080 "ultrafast" 10000
+Test-Profile "E 720 ringan"  1280 720  "superfast" 4500
+Write-Host "`nPilih profil tertinggi yang LOLOS. Kirim hasil baris speed= ke Muse."

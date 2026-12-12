@@ -357,12 +357,16 @@ pub fn filter_complex(ass_path: &str, width: u32, height: u32) -> String {
          drawbox=x={panel_x}:y={py}:w={panel_w}:h={ph}:color=black@0.45:t=fill,\
          drawbox=x={panel_x}:y={py}:w={panel_w}:h={ph}:color=0xFFD700@0.35:t=2[bg];\
          [1:a]asplit=2[aout][avis];\
-         [avis]showspectrum=s={panel_w}x{sh}:mode=combined:color=intensity:scale=cbrt:saturation=0.7,\
-         format=rgba,colorkey=0x000000:0.25:0.15[spec];\
+         [avis]showspectrum=s={spec_w}x{spec_h}:mode=combined:color=intensity:scale=cbrt:saturation=0.7,\
+         scale={panel_w}:{sh}:flags=bilinear,format=rgba,colorkey=0x000000:0.25:0.15[spec];\
          [bg][spec]overlay={panel_x}:{sy},ass='{ass_path}'[vout]",
         py = px(325.0),
         ph = px(335.0),
         sh = px(52.0),
+        // Visualizer rendered at half resolution then upscaled: visually
+        // near-identical for a thin spectrum strip, much cheaper on CPU.
+        spec_w = panel_w / 2,
+        spec_h = (px(52.0) / 2).max(8),
         sy = px(652.0),
     )
 }
