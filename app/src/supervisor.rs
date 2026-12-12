@@ -36,6 +36,8 @@ pub struct SupervisorConfig {
     pub height: u32,
     pub preset: String,
     pub bitrate_kbps: u32,
+    #[serde(default = "default_fps")]
+    pub fps: u32,
     /// Env var holding the full RTMP URL incl. stream key.
     pub rtmp_env: String,
     pub state_path: String,
@@ -45,6 +47,10 @@ pub struct SupervisorConfig {
     pub max_restarts: u32,
     pub stall_timeout_secs: u64,
     pub duration_secs: Option<u64>,
+}
+
+fn default_fps() -> u32 {
+    24
 }
 
 impl Default for SupervisorConfig {
@@ -57,10 +63,14 @@ impl Default for SupervisorConfig {
             ass_path: "live.ass".into(),
             mode: "rtmp".into(),
             output: "out.mp4".into(),
-            width: 1920,
-            height: 1080,
-            preset: "superfast".into(),
-            bitrate_kbps: 8000,
+            // Default locked from RDP benchmark 2026-12-12: 1080p reached
+            // only 0.61-0.70x realtime there; 720p24 ultrafast is the
+            // safe 24/7 profile for that machine.
+            width: 1280,
+            height: 720,
+            preset: "ultrafast".into(),
+            bitrate_kbps: 6000,
+            fps: 24,
             rtmp_env: "QURAN_LIVE_RTMP".into(),
             state_path: "state.json".into(),
             log_path: "supervisor.log".into(),
@@ -205,11 +215,11 @@ pub fn ffmpeg_args(
         "-pix_fmt".into(),
         "yuv420p".into(),
         "-r".into(),
-        "30".into(),
+        cfg.fps.to_string(),
         "-g".into(),
-        "60".into(),
+        (cfg.fps * 2).to_string(),
         "-keyint_min".into(),
-        "60".into(),
+        (cfg.fps * 2).to_string(),
         "-sc_threshold".into(),
         "0".into(),
     ]);

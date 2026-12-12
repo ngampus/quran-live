@@ -78,11 +78,12 @@
       <div>
         <label>Profil encode</label>
         <select id="profile">
-          <option value="1280,720,veryfast,4500">A · 720p30 veryfast · 4,5 Mbps (hemat)</option>
-          <option value="1920,1080,superfast,8000" selected>B · 1080p30 superfast · 8 Mbps (target)</option>
-          <option value="1920,1080,veryfast,8000">C · 1080p30 veryfast · 8 Mbps (kualitas)</option>
-          <option value="1920,1080,ultrafast,10000">D · 1080p30 ultrafast · 10 Mbps (ringan)</option>
-          <option value="1280,720,superfast,4500">E · 720p30 superfast · 4,5 Mbps (paling ringan)</option>
+          <option value="1280,720,ultrafast,6000,24" selected>F · 720p24 ultrafast · 6 Mbps (terkunci dari benchmark RDP)</option>
+          <option value="1280,720,superfast,5000,24">G · 720p24 superfast · 5 Mbps</option>
+          <option value="1280,720,superfast,4500,30">E · 720p30 superfast · 4,5 Mbps</option>
+          <option value="1280,720,veryfast,4500,30">A · 720p30 veryfast · 4,5 Mbps</option>
+          <option value="1920,1080,ultrafast,10000,24">D · 1080p24 ultrafast · 10 Mbps (butuh CPU lebih kuat)</option>
+          <option value="1920,1080,superfast,8000,30">B · 1080p30 superfast · 8 Mbps (butuh CPU lebih kuat)</option>
         </select>
       </div>
       <div>
@@ -123,13 +124,13 @@ async function pick(id) {
 }
 
 function collect() {
-  const [w,h,preset,kbps] = $("profile").value.split(",");
+  const [w,h,preset,kbps,fps] = $("profile").value.split(",");
   return { ...cfg,
     footage: $("footage").value.trim(),
     audio: $("audio").value.trim(),
     data_path: $("data").value.trim() || null,
     mode: $("mode").value,
-    width: +w, height: +h, preset, bitrate_kbps: +kbps };
+    width: +w, height: +h, preset, bitrate_kbps: +kbps, fps: +(fps || 24) };
 }
 
 async function save() {
@@ -179,7 +180,7 @@ async function refresh() {
   $("audio").value = cfg.audio || "";
   $("data").value = cfg.data_path || "";
   $("mode").value = cfg.mode || "rtmp";
-  const prof = `${cfg.width},${cfg.height},${cfg.preset},${cfg.bitrate_kbps}`;
+  const prof = `${cfg.width},${cfg.height},${cfg.preset},${cfg.bitrate_kbps},${cfg.fps || 24}`;
   if ([...$("profile").options].some(o => o.value === prof)) $("profile").value = prof;
   if (await invoke("has_stream_key")) $("key-hint").textContent = "Stream key sudah tersimpan di Credential Manager — kosongkan untuk memakai yang tersimpan.";
   refresh();

@@ -1,4 +1,4 @@
-# Benchmark encode Quran Live 24/7 v2 - jalankan di RDP (PowerShell).
+# Benchmark encode Quran Live 24/7 v3 - jalankan di RDP (PowerShell).
 # v2 memakai footage loop ASLI (decode + scale) bukan gradient sintetis,
 # karena generate gradient 1080p jauh lebih berat daripada decode file
 # dan membuat hasil v1 terlalu pesimis, terutama di 1080p.
@@ -41,7 +41,7 @@ $assPath = Join-Path $env:TEMP "quran-live-bench.ass"
 Set-Content -Path $assPath -Value $ass -Encoding UTF8
 $assEsc = $assPath -replace '\\', '/' -replace ':', '\:'
 
-function Test-Profile($name, $w, $h, $preset, $kbps) {
+function Test-Profile($name, $w, $h, $preset, $kbps, $fps = 30) {
     $s = $h / 720.0
     $panelX = [int](70 * $s); $panelW = $w - 2 * $panelX
     $panelY = [int](325 * $s); $panelH = [int](335 * $s)
@@ -59,7 +59,7 @@ function Test-Profile($name, $w, $h, $preset, $kbps) {
     $out = & ffmpeg -hide_banner @inArgs `
         -f lavfi -i "sine=frequency=220:sample_rate=44100" -t $Seconds `
         -filter_complex $fc -map "[vout]" -map "[aout]" `
-        -c:v libx264 -preset $preset -pix_fmt yuv420p -r 30 -g 60 -keyint_min 60 -sc_threshold 0 `
+        -c:v libx264 -preset $preset -pix_fmt yuv420p -r $fps -g $($fps*2) -keyint_min $($fps*2) -sc_threshold 0 `
         -b:v "${kbps}k" -maxrate "${kbps}k" -bufsize "$($kbps*2)k" `
         -c:a aac -b:a 128k -f null - 2>&1
     $line = $out | Select-String "speed=" | Select-Object -Last 1
@@ -72,8 +72,7 @@ function Test-Profile($name, $w, $h, $preset, $kbps) {
 }
 
 Write-Host "CPU: $((Get-CimInstance Win32_Processor).Name) / logical processors: $env:NUMBER_OF_PROCESSORS"
-Test-Profile "A hemat"       1280 720  "veryfast"  4500
-Test-Profile "B target"      1920 1080 "superfast" 8000
-Test-Profile "D 1080 ringan" 1920 1080 "ultrafast" 10000
-Test-Profile "E 720 ringan"  1280 720  "superfast" 4500
+Test-Profile "F terkunci"    1280 720 "ultrafast" 6000 24
+Test-Profile "G 720p24"      1280 720 "superfast" 5000 24
+Test-Profile "H 720p30 ultra" 1280 720 "ultrafast" 6000 30
 Write-Host "`nKirim hasil baris speed= ke Muse."
